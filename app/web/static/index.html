@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic AI Teacher — Visual AI Tutor</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #dce4f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger: #dc2626;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: #115e59;
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .progress-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .chip-bar {
+      max-width: 1320px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .topic-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .topic-chip.mastered {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .utility-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .utility-btn:hover {
+      color: var(--text-main);
+      border-color: #94a3b8;
+    }
+
+    .hitl-banner {
+      display: none;
+      max-width: 1280px;
+      width: calc(100% - 40px);
+      margin: 14px auto 0;
+      padding: 14px 18px;
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      border-radius: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hitl-banner.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .hitl-text strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #92400e;
+    }
+
+    .hitl-text span {
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    .hitl-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-approve {
+      background: #059669;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 16px auto 24px;
+      padding: 0 20px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 480px;
+    }
+
+    .pane-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fafcff;
+    }
+
+    .pane-header h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .readability-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .readability-tag.pass {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .explanation-body {
+      padding: 20px;
+      flex: 1;
+      overflow-y: auto;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .explanation-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .explanation-card p {
+      margin: 0 0 10px;
+    }
+
+    .explanation-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .explanation-card ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    .explanation-card li {
+      margin-bottom: 6px;
+    }
+
+    .chat-form {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .chat-form input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .chat-form input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-send {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-send:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-send:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .diagram-stage {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      background: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    #mermaid-output svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .empty-diagram {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 320px;
+      font-size: 0.92rem;
+    }
+
+    .mermaid-raw {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+
+    .mermaid-raw.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">AI</div>
+      <div>
+        <h1>Agentic AI Teacher</h1>
+        <p>Short analogies + crisp visual diagrams — zero walls of text</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div class="privacy-badge" title="Emails, phone numbers, SSNs, names, and schools are scrubbed before model calls">
+        Privacy Shield: Student PII Auto-Scrubbed
+      </div>
+      <div id="progress-pill" class="progress-pill">0 / 6 Topics Mastered</div>
+      <label for="level-select" style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Level:</label>
+      <select id="level-select">
+        <option value="middle_school" selected>Middle School (Gr. 6-8)</option>
+        <option value="beginner">Beginner</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="chip-bar" aria-label="Starter curriculum topics">
+    <div class="chips-group">
+      <span class="chip-label">Pick a topic:</span>
+      <button class="topic-chip" data-topic="llm_vs_agent" data-prompt="Explain LLM vs Agent with a short analogy and diagram.">LLM vs Agent</button>
+      <button class="topic-chip" data-topic="tools" data-prompt="Explain how AI Agent Tools work with a short analogy and diagram.">How Tools Work</button>
+      <button class="topic-chip" data-topic="mcp" data-prompt="What is MCP (Model Context Protocol)? Explain with a short analogy and diagram.">What is MCP?</button>
+      <button class="topic-chip" data-topic="memory" data-prompt="How does Agent Memory work? Explain with a short analogy and diagram.">Agent Memory</button>
+      <button class="topic-chip" data-topic="multi_agent" data-prompt="How do Multi-Agent Teams work together? Show an analogy and diagram.">Multi-Agent Teams</button>
+      <button class="topic-chip" data-topic="guardrails" data-prompt="What are AI Safety Guardrails? Explain with an analogy and diagram.">Guardrails</button>
+    </div>
+    <div class="chips-group">
+      <button id="export-btn" class="utility-btn" title="Triggers Human-in-the-Loop confirmation">Export Study Guide</button>
+      <button id="reset-btn" class="utility-btn" title="Triggers Human-in-the-Loop confirmation">Reset Progress</button>
+    </div>
+  </section>
+
+  <section id="hitl-banner" class="hitl-banner" role="alert">
+    <div class="hitl-text">
+      <strong id="hitl-title">Permission Slip Required (Human-in-the-Loop)</strong>
+      <span id="hitl-summary">Please confirm before saving or resetting student files.</span>
+    </div>
+    <div class="hitl-actions">
+      <button id="hitl-approve" class="btn-approve" type="button">Approve</button>
+      <button id="hitl-cancel" class="btn-cancel" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <main>
+    <!-- Left Pane: Short 2-3 Sentence Analogy + Chat Input -->
+    <section class="pane" aria-label="Tutor explanation">
+      <div class="pane-header">
+        <h2>Short Analogy &amp; Key Points</h2>
+        <span id="readability-tag" class="readability-tag">Grade 6-8 Mode</span>
+      </div>
+      <div class="explanation-body">
+        <div id="explanation-card" class="explanation-card">
+          <p><strong>Welcome, curious builder!</strong></p>
+          <p>Click any topic chip above—or ask your own question below—to get a quick everyday analogy on the left and a live visual diagram on the right.</p>
+        </div>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask about AI agents, tools, MCP, memory, or guardrails..."
+          autocomplete="off"
+          required
+        />
+        <button id="send-btn" class="btn-send" type="submit">Ask Tutor</button>
+      </form>
+    </section>
+
+    <!-- Right Pane: Live Mermaid Diagram SVG -->
+    <section class="pane" aria-label="Visual Mermaid diagram">
+      <div class="pane-header">
+        <h2>Visual Concept Diagram</h2>
+        <div style="display:flex;gap:8px;">
+          <button id="copy-mermaid-btn" class="utility-btn" type="button" disabled>Copy Mermaid</button>
+          <button id="toggle-mermaid-btn" class="utility-btn" type="button" disabled>Code</button>
+        </div>
+      </div>
+      <div class="diagram-stage">
+        <div id="mermaid-output">
+          <div class="empty-diagram">
+            Your interactive Mermaid flowchart or sequence diagram will appear right here!
+          </div>
+        </div>
+        <pre id="mermaid-raw" class="mermaid-raw"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      securityLevel: "strict",
+      themeVariables: {
+        primaryColor: "#dbeafe",
+        primaryTextColor: "#0f172a",
+        primaryBorderColor: "#2563eb",
+        lineColor: "#334155",
+        secondaryColor: "#ccfbf1",
+        tertiaryColor: "#fef3c7",
+        fontFamily: "Inter, system-ui, sans-serif"
+      }
+    });
+
+    const userId = localStorage.getItem("agentic_tutor_user_id") || "student_demo";
+    localStorage.setItem("agentic_tutor_user_id", userId);
+    let sessionId = localStorage.getItem("agentic_tutor_session_id") || null;
+    let currentMermaidCode = "";
+    let lastLessonSummary = "";
+    let pendingConfirmation = null;
+    let renderCounter = 0;
+
+    const explanationCard = document.getElementById("explanation-card");
+    const readabilityTag = document.getElementById("readability-tag");
+    const progressPill = document.getElementById("progress-pill");
+    const levelSelect = document.getElementById("level-select");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("send-btn");
+    const mermaidOutput = document.getElementById("mermaid-output");
+    const mermaidRaw = document.getElementById("mermaid-raw");
+    const copyMermaidBtn = document.getElementById("copy-mermaid-btn");
+    const toggleMermaidBtn = document.getElementById("toggle-mermaid-btn");
+    const hitlBanner = document.getElementById("hitl-banner");
+    const hitlTitle = document.getElementById("hitl-title");
+    const hitlSummary = document.getElementById("hitl-summary");
+    const hitlApprove = document.getElementById("hitl-approve");
+    const hitlCancel = document.getElementById("hitl-cancel");
+    const exportBtn = document.getElementById("export-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function escapeHtml(raw) {
+      const div = document.createElement("div");
+      div.textContent = raw;
+      return div.innerHTML;
+    }
+
+    function formatExplanationHtml(markdownText) {
+      const lines = (markdownText || "").split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          continue;
+        }
+        const escaped = escapeHtml(trimmed)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+        if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${escaped.slice(2)}</li>`;
+        } else {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += `<p>${escaped}</p>`;
+        }
+      }
+      if (inList) {
+        html += "</ul>";
+      }
+      return html || "<p>Ready for your next question!</p>";
+    }
+
+    async function renderDiagram(code) {
+      currentMermaidCode = (code || "").trim();
+      mermaidRaw.textContent = currentMermaidCode;
+      const hasDiagram = Boolean(currentMermaidCode);
+      copyMermaidBtn.disabled = !hasDiagram;
+      toggleMermaidBtn.disabled = !hasDiagram;
+
+      if (!hasDiagram) {
+        mermaidRaw.classList.remove("visible");
+        return;
+      }
+
+      try {
+        renderCounter += 1;
+        const { svg } = await mermaid.render(`tutor_diagram_${renderCounter}`, currentMermaidCode);
+        mermaidOutput.innerHTML = svg;
+      } catch (err) {
+        mermaidOutput.innerHTML = `<div class="empty-diagram">Diagram preview unavailable—click "Code" above to view raw Mermaid syntax.</div>`;
+        mermaidRaw.classList.add("visible");
+      }
+    }
+
+    function updateProgressBadges(learnedList) {
+      const learned = Array.isArray(learnedList) ? learnedList : [];
+      progressPill.textContent = `${learned.length} / 6 Topics Mastered`;
+      document.querySelectorAll(".topic-chip").forEach((btn) => {
+        const topic = btn.getAttribute("data-topic");
+        btn.classList.toggle("mastered", learned.includes(topic));
+      });
+    }
+
+    function updateHitlBanner(pending) {
+      pendingConfirmation = pending || null;
+      if (!pendingConfirmation) {
+        hitlBanner.classList.remove("visible");
+        return;
+      }
+      hitlTitle.textContent = `Permission Slip Required: ${pendingConfirmation.action_name}`;
+      hitlSummary.textContent = pendingConfirmation.summary;
+      hitlBanner.classList.add("visible");
+    }
+
+    async function applyTutorResponse(data) {
+      if (data.session_id) {
+        sessionId = data.session_id;
+        localStorage.setItem("agentic_tutor_session_id", sessionId);
+      }
+      if (data.explanation) {
+        lastLessonSummary = data.explanation;
+        explanationCard.innerHTML = formatExplanationHtml(data.explanation);
+      }
+      if (data.readability && typeof data.readability.avg_sentence_words === "number") {
+        readabilityTag.textContent = `Crisp (${data.readability.avg_sentence_words} words/sentence)`;
+        readabilityTag.classList.toggle("pass", Boolean(data.readability.passed));
+      } else {
+        readabilityTag.textContent = "Grade 6-8 Mode";
+        readabilityTag.classList.remove("pass");
+      }
+      if (data.mermaid_code) {
+        await renderDiagram(data.mermaid_code);
+      }
+      updateProgressBadges(data.learned_concepts);
+      updateHitlBanner(data.pending_confirmation);
+    }
+
+    async function sendChatMessage(messageText) {
+      sendBtn.disabled = true;
+      explanationCard.innerHTML = "<p><em>Crafting a short analogy and sketching your diagram...</em></p>";
+      try {
+        const resp = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: messageText,
+            user_id: userId,
+            session_id: sessionId,
+            student_level: levelSelect.value
+          })
+        });
+        if (!resp.ok) {
+          throw new Error(`Server returned ${resp.status}`);
+        }
+        const data = await resp.json();
+        await applyTutorResponse(data);
+      } catch (err) {
+        explanationCard.innerHTML = `<p>Oops, couldn't reach the tutor right now (${escapeHtml(String(err.message || err))}). Try again!</p>`;
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    async function submitConfirmation(approved) {
+      if (!pendingConfirmation || !sessionId) return;
+      hitlApprove.disabled = true;
+      hitlCancel.disabled = true;
+      try {
+        const resp = await fetch("/api/confirm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session_id: sessionId,
+            user_id: userId,
+            tool_call_id: pendingConfirmation.tool_call_id,
+            invocation_id: pendingConfirmation.invocation_id,
+            approved: approved
+          })
+        });
+        const data = await resp.json();
+        await applyTutorResponse(data);
+      } catch (err) {
+        explanationCard.innerHTML = `<p>Confirmation request failed: ${escapeHtml(String(err.message || err))}</p>`;
+        updateHitlBanner(null);
+      } finally {
+        hitlApprove.disabled = false;
+        hitlCancel.disabled = false;
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      await sendChatMessage(text);
+    });
+
+    document.querySelectorAll(".topic-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prompt = chip.getAttribute("data-prompt");
+        if (prompt) sendChatMessage(prompt);
+      });
+    });
+
+    copyMermaidBtn.addEventListener("click", async () => {
+      if (!currentMermaidCode) return;
+      await navigator.clipboard.writeText(currentMermaidCode);
+      const prev = copyMermaidBtn.textContent;
+      copyMermaidBtn.textContent = "Copied!";
+      setTimeout(() => { copyMermaidBtn.textContent = prev; }, 1400);
+    });
+
+    toggleMermaidBtn.addEventListener("click", () => {
+      mermaidRaw.classList.toggle("visible");
+    });
+
+    hitlApprove.addEventListener("click", () => submitConfirmation(true));
+    hitlCancel.addEventListener("click", () => submitConfirmation(false));
+
+    exportBtn.addEventListener("click", () => {
+      const summary = lastLessonSummary || "AI agents combine a language model brain with tools, memory, and guardrails.";
+      const diagram = currentMermaidCode || 'flowchart LR\n    a("Student") --> b("AI Agent")';
+      sendChatMessage(
+        `Please export a study guide for student_id '${userId}' titled 'My Agentic AI Study Guide' with summary: ${summary} and mermaid diagram:\n${diagram}`
+      );
+    });
+
+    resetBtn.addEventListener("click", () => {
+      sendChatMessage(`Please reset learning progress for student_id '${userId}'.`);
+    });
+
+    // Hydrate initial mastered topic count on page load.
+    fetch(`/api/progress/${encodeURIComponent(userId)}`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => { if (data) updateProgressBadges(data.learned_concepts); })
+      .catch(() => {});
+  </script>
+</body>
+</html>

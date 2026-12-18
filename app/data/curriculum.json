@@ -1,0 +1,228 @@
+{
+  "llm_vs_agent": {
+    "title": "Brain in a Jar vs. Helpful Robot Chef",
+    "audiences": {
+      "middle_school": {
+        "analogy": "A plain LLM is like a friend texting from the couch. An AI agent is like a kitchen chef. It reads recipes, checks the fridge, and cooks dinner.",
+        "key_points": [
+          "An LLM only predicts words to answer your question.",
+          "An AI agent has a goal and takes real steps.",
+          "Agents check what happened and adjust their plan when needed."
+        ]
+      },
+      "beginner": {
+        "analogy": "An LLM is a knowledgeable advisor who only speaks when asked. An AI agent pairs that brain with hands, eyes, and a checklist so it can act toward a goal.",
+        "key_points": [
+          "Standard LLMs generate text responses in a single pass without taking external actions.",
+          "Agents run in a think-act-observe loop until they complete the task.",
+          "Agents combine a language model with tools, memory, and safety rules."
+        ]
+      }
+    },
+    "recommended_diagram": {
+      "diagram_type": "flowchart",
+      "title": "How an AI Agent Works",
+      "nodes": [
+        {"id": "goal", "label": "Student Goal", "shape": "round"},
+        {"id": "brain", "label": "AI Brain (LLM)", "shape": "rect"},
+        {"id": "tool", "label": "Action Tool", "shape": "diamond"},
+        {"id": "check", "label": "Check Result", "shape": "round"},
+        {"id": "answer", "label": "Final Answer", "shape": "round"}
+      ],
+      "edges": [
+        {"source": "goal", "target": "brain", "label": "asks"},
+        {"source": "brain", "target": "tool", "label": "uses"},
+        {"source": "tool", "target": "check", "label": "returns info"},
+        {"source": "check", "target": "brain", "label": "try again if needed"},
+        {"source": "brain", "target": "answer", "label": "done"}
+      ]
+    }
+  },
+  "tools": {
+    "title": "Superpower Gadgets on a Utility Belt",
+    "audiences": {
+      "middle_school": {
+        "analogy": "Even a math whiz uses a calculator for huge numbers. Tools are apps on an AI agent's utility belt, like a calculator, weather checker, or drawing pad.",
+        "key_points": [
+          "AI brains can guess wrong on math or today's news, so tools give exact facts.",
+          "Each tool has a clear label telling the agent when and how to use it.",
+          "The agent picks the right tool, reads the result, and explains it simply."
+        ]
+      },
+      "beginner": {
+        "analogy": "Tools are well-defined functions that let an AI agent look up live facts, run exact math, or update files safely.",
+        "key_points": [
+          "Language models cannot browse files or run code on their own without tools.",
+          "Clear descriptions and typed inputs help the model choose the right tool.",
+          "Tools return structured results that the agent uses to write an accurate reply."
+        ]
+      }
+    },
+    "recommended_diagram": {
+      "diagram_type": "sequence",
+      "title": "Agent Using a Calculator Tool",
+      "nodes": [
+        {"id": "student", "label": "Student", "shape": "round"},
+        {"id": "agent", "label": "Tutor Agent", "shape": "rect"},
+        {"id": "calc", "label": "Calculator Tool", "shape": "rect"}
+      ],
+      "edges": [
+        {"source": "student", "target": "agent", "label": "What is 384 times 29?"},
+        {"source": "agent", "target": "calc", "label": "multiply(384, 29)"},
+        {"source": "calc", "target": "agent", "label": "11136"},
+        {"source": "agent", "target": "student", "label": "The exact answer is 11,136!"}
+      ]
+    }
+  },
+  "mcp": {
+    "title": "One Universal USB-C Plug for AI Tools",
+    "audiences": {
+      "middle_school": {
+        "analogy": "Imagine needing ten weird charger cords for ten gadgets. Model Context Protocol (MCP) is like USB-C: one standard plug that lets any AI agent connect to new tools fast.",
+        "key_points": [
+          "Without a standard, every app needs custom wiring to talk to an AI.",
+          "MCP gives tools a shared menu format so agents immediately understand them.",
+          "Builders can swap or add tool servers without rewriting the whole agent."
+        ]
+      },
+      "beginner": {
+        "analogy": "Model Context Protocol (MCP) works like a universal USB-C adapter that connects AI agents to external data sources and tools cleanly.",
+        "key_points": [
+          "MCP standardizes how tool servers advertise capabilities, prompts, and resources.",
+          "Any MCP-compatible agent can discover and call tools from an MCP server.",
+          "It keeps external connectors separate from your core agent logic."
+        ]
+      }
+    },
+    "recommended_diagram": {
+      "diagram_type": "flowchart",
+      "title": "MCP Universal Adapter",
+      "nodes": [
+        {"id": "agent", "label": "AI Agent", "shape": "round"},
+        {"id": "mcp", "label": "MCP Standard Plug", "shape": "diamond"},
+        {"id": "docs", "label": "Notes App", "shape": "rect"},
+        {"id": "maps", "label": "Map Finder", "shape": "rect"},
+        {"id": "quiz", "label": "Quiz Bank", "shape": "rect"}
+      ],
+      "edges": [
+        {"source": "agent", "target": "mcp", "label": "speaks MCP"},
+        {"source": "mcp", "target": "docs", "label": "connects"},
+        {"source": "mcp", "target": "maps", "label": "connects"},
+        {"source": "mcp", "target": "quiz", "label": "connects"}
+      ]
+    }
+  },
+  "memory": {
+    "title": "Scratchpad Notes vs. Locker Notebook",
+    "audiences": {
+      "middle_school": {
+        "analogy": "Short-term memory is like sticky notes on your desk for today's homework. Long-term memory is like a notebook in your locker that remembers your favorite subjects next week.",
+        "key_points": [
+          "Short-term session memory tracks what you and the tutor just talked about.",
+          "Long-term memory saves helpful facts, like which topics you already mastered.",
+          "Saving only key notes keeps the AI focused instead of reading a giant book every turn."
+        ]
+      },
+      "beginner": {
+        "analogy": "Agents use two kinds of memory: a working scratchpad for the current chat session and a saved notebook for facts across future sessions.",
+        "key_points": [
+          "Session state keeps track of the active conversation and recent tool results.",
+          "Long-term memory stores user preferences and progress across separate visits.",
+          "Trimming old details prevents clutter so the model stays fast and accurate."
+        ]
+      }
+    },
+    "recommended_diagram": {
+      "diagram_type": "flowchart",
+      "title": "Two Kinds of Agent Memory",
+      "nodes": [
+        {"id": "chat", "label": "Current Chat", "shape": "round"},
+        {"id": "agent", "label": "Tutor Agent", "shape": "rect"},
+        {"id": "short", "label": "Desk Sticky Note (Session)", "shape": "rect"},
+        {"id": "long", "label": "Locker Notebook (Saved Progress)", "shape": "rect"}
+      ],
+      "edges": [
+        {"source": "chat", "target": "agent", "label": "new message"},
+        {"source": "agent", "target": "short", "label": "remembers this chat"},
+        {"source": "agent", "target": "long", "label": "saves mastered skills"}
+      ]
+    }
+  },
+  "multi_agent": {
+    "title": "School Newspaper Team Working Together",
+    "audiences": {
+      "middle_school": {
+        "analogy": "One student doing the whole school newspaper gets overwhelmed. A multi-agent team splits the job between a writer, an illustrator, and an editor who checks every page.",
+        "key_points": [
+          "Each specialist agent focuses on one clear job and does it really well.",
+          "A coordinator agent passes tasks to the right teammate at the right time.",
+          "A reviewer agent can check the draft before the student ever sees it."
+        ]
+      },
+      "beginner": {
+        "analogy": "Instead of cramming fifty instructions into one giant agent, multi-agent systems split work across focused specialists led by a coordinator.",
+        "key_points": [
+          "Focused agents follow shorter instructions and only carry the tools they need.",
+          "Agents can work step-by-step in a pipeline or hand tasks to specialists.",
+          "Separating creation from review improves clarity and catches mistakes early."
+        ]
+      }
+    },
+    "recommended_diagram": {
+      "diagram_type": "flowchart",
+      "title": "Specialist Agent Team",
+      "nodes": [
+        {"id": "coach", "label": "Lead Tutor", "shape": "round"},
+        {"id": "story", "label": "Analogy Writer", "shape": "rect"},
+        {"id": "artist", "label": "Diagram Builder", "shape": "rect"},
+        {"id": "editor", "label": "Jargon Checker", "shape": "diamond"},
+        {"id": "lesson", "label": "Clear Lesson", "shape": "round"}
+      ],
+      "edges": [
+        {"source": "coach", "target": "story", "label": "draft story"},
+        {"source": "coach", "target": "artist", "label": "draw chart"},
+        {"source": "story", "target": "editor", "label": "check words"},
+        {"source": "artist", "target": "editor", "label": "check chart"},
+        {"source": "editor", "target": "lesson", "label": "approved"}
+      ]
+    }
+  },
+  "guardrails": {
+    "title": "Bowling Bumper Rails and Permission Slips",
+    "audiences": {
+      "middle_school": {
+        "analogy": "Guardrails are like bowling bumpers and school permission slips. Bumpers keep balls out of the gutter. Permission slips ask a human before big actions.",
+        "key_points": [
+          "Input guardrails block private info like phone numbers or unsafe prompts.",
+          "Output guardrails check that answers stay safe, kind, and clear.",
+          "Human checks pause the agent before resetting progress or saving files."
+        ]
+      },
+      "beginner": {
+        "analogy": "Guardrails are safety checks around an AI agent—like bowling bumpers for staying on track and permission slips before making permanent changes.",
+        "key_points": [
+          "Input filters redact sensitive personal data and block unsafe requests early.",
+          "Tool confirmations ask a person to approve important actions like deleting data.",
+          "Output checks verify quality and readability before showing the final response."
+        ]
+      }
+    },
+    "recommended_diagram": {
+      "diagram_type": "flowchart",
+      "title": "Safety Guardrails in Action",
+      "nodes": [
+        {"id": "input", "label": "Student Message", "shape": "round"},
+        {"id": "in_guard", "label": "Safety & Privacy Filter", "shape": "diamond"},
+        {"id": "agent", "label": "Tutor Agent", "shape": "rect"},
+        {"id": "human", "label": "Ask Permission Slip", "shape": "diamond"},
+        {"id": "safe_out", "label": "Safe Reply", "shape": "round"}
+      ],
+      "edges": [
+        {"source": "input", "target": "in_guard", "label": "check input"},
+        {"source": "in_guard", "target": "agent", "label": "safe"},
+        {"source": "agent", "target": "human", "label": "big action?"},
+        {"source": "human", "target": "safe_out", "label": "approved"}
+      ]
+    }
+  }
+}
